@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1b1035, #4b1d62, #17152e);
+    font-family: 'Trebuchet MS', sans-serif;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    padding: 30px;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 3rem;
+    color: #ffd6f6;
+    text-shadow: 0 0 20px #ff65d5;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff65d5; }
+    to { text-shadow: 0 0 30px #ffb2e8; }
+}
+
+.name {
+    color: #ffd166;
+    font-size: 2.5rem;
+    margin: 20px;
+}
+
+.message {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin: 20px auto;
+    max-width: 450px;
+}
+
+.cake {
+    font-size: 100px;
+    margin: 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-15px); }
+}
+
+button {
+    background: #ff65b5;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff65b5;
+}
+
+button:hover {
+    background: #ff319e;
+    transform: scale(1.05);
+}
+
+.balloon {
+    position: absolute;
+    bottom: -120px;
+    font-size: 55px;
+    animation: float 9s linear infinite;
+}
+
+@keyframes float {
+    to { transform: translateY(-120vh) rotate(20deg); }
+}
+
+#surprise {
+    display: none;
+    font-size: 22px;
+    margin-top: 25px;
+    color: #ffe5a8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎉 Happy Birthday! 🎉</h1>
+
+    <div class="name">Dear Someone ❤️</div>
+
+    <div class="cake">🎂</div>
+
+    <p class="message">
+        May your special day be filled with endless happiness,
+        beautiful memories, laughter and love.
+        May all your dreams come true!
+    </p>
+
+    <button onclick="surprise()">Open Your Surprise 🎁</button>
+
+    <div id="surprise">
+        ✨ You are special. Keep shining! ✨
+        <br>Wishing you the happiest birthday ever! ❤️
+    </div>
+</div>
+
+<script>
+function surprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+
+const balloons = ["🎈", "💜", "💖", "🎈", "✨"];
+
+balloons.forEach((item, index) => {
+    let balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.innerHTML = item;
+    balloon.style.left = (index * 20 + 5) + "%";
+    balloon.style.animationDelay = (index * 1.5) + "s";
+    document.body.appendChild(balloon);
+});
+</script>
+
+</body>
+</html>
